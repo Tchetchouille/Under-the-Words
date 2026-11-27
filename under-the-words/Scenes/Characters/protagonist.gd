@@ -64,6 +64,7 @@ func move(direction):
 				# We check if there is space for the last character at y - 1
 				if not (norm_position.x + word.length()) >= LevelManager.map[norm_position.y - 1].size():
 					norm_position.y += -1
+					$SoundEffects/Type.play()
 				else:
 					bonk(0, -1)
 			else:
@@ -74,6 +75,7 @@ func move(direction):
 				# We check if there is space for the last character at y + 1
 				if not (norm_position.x + word.length()) >= LevelManager.map[norm_position.y + 1].size():
 					norm_position.y += 1
+					$SoundEffects/Type.play()
 				else:
 					bonk(0, 1)
 			else:
@@ -82,12 +84,14 @@ func move(direction):
 			# We check if the wall is hit
 			if not (norm_position.x + word.length() + 1) >= LevelManager.map[norm_position.y].size():
 				norm_position.x += 1
+				$SoundEffects/Type.play()
 			else:
 				bonk(1, 0)
 		'left':
 			# We check if the wall is hit
 			if not norm_position.x <= 0:
 				norm_position.x += -1
+				$SoundEffects/Type.play()
 			else:
 				bonk(-1, 0)
 		_:

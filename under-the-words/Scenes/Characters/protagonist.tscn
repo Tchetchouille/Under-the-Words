@@ -4,6 +4,11 @@
 [ext_resource type="FontFile" uid="uid://bs51fqbjjj5mh" path="res://Assets/Fonts/code-new-roman/Code New Roman b.otf" id="2_rgu6h"]
 [ext_resource type="AudioStream" uid="uid://cnn01p212kk2l" path="res://Assets/Sounds/Bonk1.mp3" id="3_xd01h"]
 [ext_resource type="AudioStream" uid="uid://bcyx8183jdf70" path="res://Assets/Sounds/Bonk2.mp3" id="4_x3oo8"]
+[ext_resource type="AudioStream" uid="uid://dnlfc233mq7fl" path="res://Assets/Sounds/Typewriter1.mp3" id="5_pyrql"]
+[ext_resource type="AudioStream" uid="uid://dsknilxhxohne" path="res://Assets/Sounds/Typewriter2.mp3" id="6_gnn43"]
+[ext_resource type="AudioStream" uid="uid://bgymdbjunt12r" path="res://Assets/Sounds/Typewriter3.mp3" id="7_xv3cm"]
+[ext_resource type="AudioStream" uid="uid://c0u0upk2spbfa" path="res://Assets/Sounds/Typewriter4.mp3" id="8_bq2gk"]
+[ext_resource type="AudioStream" uid="uid://brad4u8pjm487" path="res://Assets/Sounds/Typewriter5.mp3" id="9_6xkvw"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_x3oo8"]
 playback_mode = 1
@@ -11,6 +16,14 @@ random_pitch = 1.0594631
 streams_count = 3
 stream_0/stream = ExtResource("3_xd01h")
 stream_1/stream = ExtResource("4_x3oo8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_me5bk"]
+streams_count = 5
+stream_0/stream = ExtResource("5_pyrql")
+stream_1/stream = ExtResource("6_gnn43")
+stream_2/stream = ExtResource("7_xv3cm")
+stream_3/stream = ExtResource("8_bq2gk")
+stream_4/stream = ExtResource("9_6xkvw")
 
 [node name="Protagonist" type="Node2D" unique_id=1141438079]
 script = ExtResource("1_hy7eo")
@@ -42,3 +55,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="Bonk" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1407431614]
 stream = SubResource("AudioStreamRandomizer_x3oo8")
+
+[node name="Type" type="AudioStreamPlayer" parent="SoundEffects" unique_id=615724479]
+stream = SubResource("AudioStreamRandomizer_me5bk")
