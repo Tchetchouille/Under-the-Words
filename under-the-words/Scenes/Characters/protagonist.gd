@@ -1,4 +1,4 @@
-extends Node2D
+extends StaticBody2D
 
 @export var word : String
 @export var text_color : Color

@@ -23,35 +23,52 @@ func _process(delta: float) -> void:
 func make_level(strings):
 	# Temporary array of the spatialized string
 	var temp_map = []
+	# Will be used to mesure center the lines of text.
+	var longest_width = 0
 	var y = 0
 	# For each string in the array
 	for i in strings.size():
 		var string = strings[i]
 		var x = 0
 		var temp_line = []
+		var line = []
 		var characters = string.split()
 		# For each character in the string
+		# This will allow us to detect special words.
+		var special_word = false
+		var entity = ""
 		for j in characters.size():
 			var character = characters[j]
-			var lvl_character = base_character.instantiate()
-			var label = lvl_character.get_node('Control/Label')
 			# Setting the text of label of the scene
-			# Checking if the character is one of the special characters
+			# Checking if the character is part of a special word.
 			match character:
-				'_':
-					label.text = ' '
-				# If not we just use the character as is
+				'[':
+					special_word = true
+				']':
+					special_word = false
+					print(entity)
+					entity = ""
 				_:
-					label.text = character
-			# In any case we add the character to the map as is
-			temp_line.append(character)
-			lvl_character.position.x = x
-			lvl_character.position.y = y
-			add_child(lvl_character)
-			# Updating x coordinate
-			x += c_width
+					var lvl_character = base_character.instantiate()
+					var label = lvl_character.get_node('Control/Label')
+					if special_word:
+						label.text = " "
+						entity += character
+					else:
+						label.text = character
+					# In any case we add the character to the map as is
+					temp_line.append(character)
+					line.append(lvl_character)
+					lvl_character.position.x = x
+					lvl_character.position.y = y
+					# Updating x coordinate
+					x += c_width
+		
+		for c in line:
+			add_child(c)
 		# Updating y coordinate
 		y += c_height
 		# Adding line to map
 		temp_map.append(temp_line)
+		# Checking if line is the longest
 	return temp_map
