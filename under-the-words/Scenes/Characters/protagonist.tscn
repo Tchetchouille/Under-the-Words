@@ -27,7 +27,13 @@ stream_4/stream = ExtResource("9_6xkvw")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g74w4"]
 
-[node name="Protagonist" type="StaticBody2D" unique_id=1936304117]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxhvd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00xjj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02yu5"]
+
+[node name="Protagonist" type="Node2D" unique_id=1430854009]
 z_index = 1
 script = ExtResource("1_hy7eo")
 word = "girl"
@@ -62,5 +68,22 @@ stream = SubResource("AudioStreamRandomizer_x3oo8")
 [node name="Type" type="AudioStreamPlayer" parent="SoundEffects" unique_id=615724479]
 stream = SubResource("AudioStreamRandomizer_me5bk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=394154481]
+[node name="TopSensor" type="Area2D" parent="." unique_id=1113060679]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopSensor" unique_id=394154481]
 shape = SubResource("RectangleShape2D_g74w4")
+
+[node name="BottomSensor" type="Area2D" parent="." unique_id=663197504]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomSensor" unique_id=540376177]
+shape = SubResource("RectangleShape2D_xxhvd")
+
+[node name="LeftSensor" type="Area2D" parent="." unique_id=300647149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftSensor" unique_id=703723905]
+shape = SubResource("RectangleShape2D_00xjj")
+
+[node name="RightSensor" type="Area2D" parent="." unique_id=1138521458]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightSensor" unique_id=2889373]
+shape = SubResource("RectangleShape2D_02yu5")

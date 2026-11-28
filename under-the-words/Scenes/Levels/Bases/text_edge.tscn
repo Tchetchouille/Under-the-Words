@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://x2vqfmxces1v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g74w4"]
+resource_local_to_scene = true
+
+[node name="TextEdge" type="StaticBody2D" unique_id=1643912576]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=117053783]
+shape = SubResource("RectangleShape2D_g74w4")

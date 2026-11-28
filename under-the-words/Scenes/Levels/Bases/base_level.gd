@@ -6,69 +6,99 @@ extends Node2D
 @onready var c_height = GlobalVariables.character_height
 
 @onready var base_character = preload("res://Scenes/Levels/Bases/base_character.tscn")
-
+@onready var base_text_edge = preload("res://Scenes/Levels/Bases/text_edge.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	LevelManager.map = make_level(lvl_text)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 # Creates level from array of strings
-func make_level(strings):
-	# Temporary array of the spatialized string
-	var temp_map = []
-	# Will be used to mesure center the lines of text.
-	var longest_width = 0
-	var y = 0
-	# For each string in the array
-	for i in strings.size():
-		var string = strings[i]
-		var x = 0
-		var temp_line = []
-		var line = []
-		var characters = string.split()
-		# For each character in the string
-		# This will allow us to detect special words.
-		var special_word = false
-		var entity = ""
-		for j in characters.size():
-			var character = characters[j]
-			# Setting the text of label of the scene
-			# Checking if the character is part of a special word.
+func make_level(txt):
+	var lvl_map = []
+	# Toggled if the word is in brackets
+	var special_word = false
+	# Holds the name of special words
+	var entity = ""
+	# The first line of the map is just an edge
+	var top_edge = base_text_edge.instantiate()
+	lvl_map.append([top_edge])
+	for line in txt:
+		var lvl_line = []
+		# The first character of a line is just an edge
+		var left_edge = base_text_edge.instantiate()
+		lvl_line.append(left_edge)
+		for character in line.split():
 			match character:
 				'[':
 					special_word = true
 				']':
 					special_word = false
-					print(entity)
-					entity = ""
 				_:
 					var lvl_character = base_character.instantiate()
 					var label = lvl_character.get_node('Control/Label')
+					# Adds letter if currently parsing a special word.
+					# Clears entity if we are done with the special word.
 					if special_word:
-						label.text = " "
 						entity += character
+						label.text = " "
 					else:
+						entity = ""
 						label.text = character
-					# In any case we add the character to the map as is
-					temp_line.append(character)
-					line.append(lvl_character)
-					lvl_character.position.x = x
-					lvl_character.position.y = y
-					# Updating x coordinate
-					x += c_width
-		
-		for c in line:
-			add_child(c)
-		# Updating y coordinate
-		y += c_height
-		# Adding line to map
-		temp_map.append(temp_line)
-		# Checking if line is the longest
-	return temp_map
+					lvl_line.append(lvl_character)
+		# The last character of a line is just an edge
+		var right_edge = base_text_edge.instantiate()
+		lvl_line.append(right_edge)
+		# We then add the line to the map
+		lvl_map.append(lvl_line)
+	# The last line of the map is just an edge
+	var bottom_edge = base_text_edge.instantiate()
+	lvl_map.append([bottom_edge])
+	
+	var norm_map_width = longest_row(lvl_map)
+	var map_width = norm_map_width * c_width
+	var row_count = 0
+	for row in lvl_map:
+		# If the row has an odd number of character we shift it by half a character
+		var uneven_shift = 0
+		if row.size() % 2 != 0:
+			uneven_shift = -0.5 * c_width
+		var el_count = 0
+		for element in row:
+			add_child(element)
+			var el_x = 0
+			var el_y = 0
+			if element is StaticBody2D:
+				var collision = element.get_child(0)
+				# The final + c_width acts as padding for the longest line
+				var collision_width = (map_width - (row.size() * c_width)) * 0.5 + c_width
+				collision.shape.size = Vector2(collision_width, c_height)
+				el_x = el_count * c_width - row.size() * c_width * 0.5 + collision_width * 0.5
+				el_y = (row_count + 0.5) * c_height
+				# Special cases
+				# Firts and last rows are a single edge
+				if row_count == 0 or row_count == lvl_map.size()-1:
+					el_x = 0
+					collision.shape.size = Vector2(collision_width * 2, c_height)
+				# First elements are displaced in other direction
+				elif el_count == 0:
+					el_x = el_count * c_width - row.size() * c_width * 0.5 - collision_width * 0.5
+
+			elif element is Node2D:
+				el_x = el_count * c_width - row.size() * c_width * 0.5
+				el_y = row_count * c_height
+				pass
+			element.position.x = el_x + uneven_shift
+			element.position.y = el_y
+			el_count += 1
+		row_count += 1
+	return lvl_map
+	
+
+func longest_row(arr):
+	var biggest_length = 0
+	for row in arr:
+		var length = row.size()
+		if biggest_length < length:
+			biggest_length = length
+	return biggest_length

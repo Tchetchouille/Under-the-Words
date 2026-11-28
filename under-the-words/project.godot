@@ -21,7 +21,6 @@ LevelManager="*uid://bypti0u63qjr5"
 
 [display]
 
-window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

@@ -1,4 +1,4 @@
-extends StaticBody2D
+extends Node2D
 
 @export var word : String
 @export var text_color : Color
@@ -15,18 +15,14 @@ var norm_position = {
 	'x' : 0,
 	'y' : 0
 }
+# Having a smaller hitbox allows to avoid false positive when checking for colisions
+var collision_scale = 0.95
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	create_body(word)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
-func _input(event):
+func _input(_event):
 	if Input.is_action_pressed('move_up'):
 		move('up')
 	if Input.is_action_pressed('move_down'):
@@ -41,7 +37,16 @@ func create_body(string):
 	var x = 0
 	# Background
 	# We multiply by 1.05 to have a margin
-	$Background.size = Vector2(string.split().size() * c_width * 0.97, c_height * 1.05)
+	var norm_width = string.split().size()
+	$Background.size = Vector2(norm_width * c_width, c_height * 1.05)
+	$TopSensor/CollisionShape2D.shape.size = Vector2(norm_width * c_width * collision_scale, c_height * collision_scale)
+	$TopSensor/CollisionShape2D.position = Vector2(norm_width * c_width * 0.5, - c_height * 0.5)
+	$BottomSensor/CollisionShape2D.shape.size = Vector2(norm_width * c_width * collision_scale, c_height * collision_scale)
+	$BottomSensor/CollisionShape2D.position = Vector2(norm_width * c_width * 0.5, c_height * 1.5)
+	$LeftSensor/CollisionShape2D.shape.size = Vector2(c_width * collision_scale, c_height * collision_scale)
+	$LeftSensor/CollisionShape2D.position = Vector2(-c_width * 0.5, c_height * 0.5)
+	$RightSensor/CollisionShape2D.shape.size = Vector2(c_width * collision_scale, c_height * collision_scale)
+	$RightSensor/CollisionShape2D.position = Vector2(norm_width * c_width + c_width * 0.5, c_height * 0.5)
 	# Text
 	for character in string.split():
 		var p_character = base_character.instantiate()
@@ -59,37 +64,25 @@ func create_body(string):
 func move(direction):
 	match direction:
 		'up':
-			# If not at the top of the space
-			if not norm_position.y <= 0:
-				# We check if there is space for the last character at y - 1
-				if not (norm_position.x + word.length()) >= LevelManager.map[norm_position.y - 1].size():
-					norm_position.y += -1
-					$SoundEffects/Type.play()
-				else:
-					bonk(0, -1)
+			if $TopSensor.get_overlapping_bodies().size() == 0:
+				norm_position.y += -1
+				$SoundEffects/Type.play()
 			else:
 				bonk(0, -1)
 		'down':
-			# If not at the bottom of the space
-			if not norm_position.y + 1 >= LevelManager.map.size():
-				# We check if there is space for the last character at y + 1
-				if not (norm_position.x + word.length()) >= LevelManager.map[norm_position.y + 1].size():
-					norm_position.y += 1
-					$SoundEffects/Type.play()
-				else:
-					bonk(0, 1)
+			if $BottomSensor.get_overlapping_bodies().size() == 0:
+				norm_position.y += 1
+				$SoundEffects/Type.play()
 			else:
 				bonk(0, 1)
 		'right':
-			# We check if the wall is hit
-			if not (norm_position.x + word.length() + 1) >= LevelManager.map[norm_position.y].size():
+			if $RightSensor.get_overlapping_bodies().size() == 0:
 				norm_position.x += 1
 				$SoundEffects/Type.play()
 			else:
 				bonk(1, 0)
 		'left':
-			# We check if the wall is hit
-			if not norm_position.x <= 0:
+			if $LeftSensor.get_overlapping_bodies().size() == 0:
 				norm_position.x += -1
 				$SoundEffects/Type.play()
 			else:
