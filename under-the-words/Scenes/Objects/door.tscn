@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byi4dngmy51f2"]
 
 [ext_resource type="Script" uid="uid://d0jocynwy1lx0" path="res://Scenes/Objects/door.gd" id="1_54mbb"]
+[ext_resource type="FontFile" uid="uid://p813ewr623cy" path="res://Assets/Fonts/x-typewriter/XTypewriter-Bold.ttf" id="2_bw412"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g74w4"]
 
@@ -8,6 +9,7 @@
 script = ExtResource("1_54mbb")
 text_color = Color(0, 0.60355425, 1.732707e-06, 1)
 outline_color = Color(0, 0.3647059, 0, 1)
+bold_font = ExtResource("2_bw412")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295156442]
 shape = SubResource("RectangleShape2D_g74w4")
