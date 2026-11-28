@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cd7mi8cgbe2yu"
+path="res://.godot/imported/Typewriter bell and carriage.mp3-df88f35c6b027b4b1b3aba179b7e1a00.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sounds/Typewriter bell and carriage.mp3"
+dest_files=["res://.godot/imported/Typewriter bell and carriage.mp3-df88f35c6b027b4b1b3aba179b7e1a00.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

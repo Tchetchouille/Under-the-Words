@@ -40,6 +40,10 @@ word = "girl"
 text_color = Color(0.9577268, 0, 0.5049397, 1)
 outline_color = Color(0.5743062, 0, 0.27450556, 1)
 bold_font = ExtResource("2_6xkvw")
+norm_position = {
+"x": 9,
+"y": 1
+}
 
 [node name="Background" type="ColorRect" parent="." unique_id=988261933]
 offset_right = 40.0

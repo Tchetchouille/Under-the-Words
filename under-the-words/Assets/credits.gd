@@ -7,6 +7,8 @@ extends Node
 # Typewriter sounds by escritor1
 # https://pixabay.com/sound-effects/film-special-effects-typewriter-typing-68696/
 
+# Typewriter bell and carriage by Freesound Community
+# https://pixabay.com/sound-effects/film-special-effects-075856-typewriter-bell-amp-carriage-reset-82407/
 
 # FONTS
 # "Veteran Typewriter" by Koczman Balint 

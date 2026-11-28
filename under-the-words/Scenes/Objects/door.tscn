@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0jocynwy1lx0" path="res://Scenes/Objects/door.gd" id="1_54mbb"]
 [ext_resource type="FontFile" uid="uid://p813ewr623cy" path="res://Assets/Fonts/x-typewriter/XTypewriter-Bold.ttf" id="2_bw412"]
+[ext_resource type="AudioStream" uid="uid://cd7mi8cgbe2yu" path="res://Assets/Sounds/Typewriter bell and carriage.mp3" id="3_l0b71"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g74w4"]
 
@@ -11,10 +12,15 @@ text_color = Color(0, 0.60355425, 1.732707e-06, 1)
 outline_color = Color(0, 0.3647059, 0, 1)
 bold_font = ExtResource("2_bw412")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295156442]
-shape = SubResource("RectangleShape2D_g74w4")
-
 [node name="Background" type="ColorRect" parent="." unique_id=972977886]
 offset_right = 40.0
 offset_bottom = 40.0
 color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=295156442]
+shape = SubResource("RectangleShape2D_g74w4")
+
+[node name="SoundEffects" type="Node" parent="." unique_id=1308994079]
+
+[node name="ChangeScene" type="AudioStreamPlayer" parent="SoundEffects" unique_id=1155882292]
+stream = ExtResource("3_l0b71")

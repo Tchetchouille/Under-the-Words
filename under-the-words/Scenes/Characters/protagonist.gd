@@ -11,12 +11,14 @@ extends Node2D
 @onready var base_character = preload("res://Scenes/Levels/Bases/base_character.tscn")
 
 # Using virtual grid coordinates, not the actual coordinates from the gamespace
-var norm_position = {
+@export var norm_position = {
 	'x' : 0,
 	'y' : 0
 }
 # Having a smaller hitbox allows to avoid false positive when checking for colisions
 var collision_scale = 0.95
+# used to avoid movement glitches
+var can_move = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -62,36 +64,58 @@ func create_body(string):
 		x += c_width
 
 func move(direction):
-	match direction:
-		'up':
-			if $TopSensor.get_overlapping_bodies().size() == 0:
-				norm_position.y += -1
-				$SoundEffects/Type.play()
-			else:
-				bonk(0, -1)
-		'down':
-			if $BottomSensor.get_overlapping_bodies().size() == 0:
-				norm_position.y += 1
-				$SoundEffects/Type.play()
-			else:
-				bonk(0, 1)
-		'right':
-			if $RightSensor.get_overlapping_bodies().size() == 0:
-				norm_position.x += 1
-				$SoundEffects/Type.play()
-			else:
-				bonk(1, 0)
-		'left':
-			if $LeftSensor.get_overlapping_bodies().size() == 0:
-				norm_position.x += -1
-				$SoundEffects/Type.play()
-			else:
-				bonk(-1, 0)
-		_:
-			pass
-	# Updating position
-	var tween = get_tree().create_tween()
-	tween.tween_property(self, 'position', Vector2(norm_position.x * GlobalVariables.character_width, norm_position.y * GlobalVariables.character_height), 0.1)
+	if can_move:
+		can_move = false
+		var collisions_list
+		match direction:
+			'up':
+				collisions_list = $TopSensor.get_overlapping_bodies()
+				if collisions_list.size() == 0:
+					norm_position.y += -1
+					$SoundEffects/Type.play()
+				else:
+					if "is_interactible" in collisions_list[0]:
+						collisions_list[0].interact()
+					else:
+						bonk(0, -1)
+			'down':
+				collisions_list = $BottomSensor.get_overlapping_bodies()
+				if collisions_list.size() == 0:
+					norm_position.y += 1
+					$SoundEffects/Type.play()
+				else:
+					if "is_interactible" in collisions_list[0]:
+						collisions_list[0].interact()
+					else:
+						bonk(0, 1)
+			'right':
+				collisions_list = $RightSensor.get_overlapping_bodies()
+				if collisions_list.size() == 0:
+					norm_position.x += 1
+					$SoundEffects/Type.play()
+				else:
+					if "is_interactible" in collisions_list[0]:
+						collisions_list[0].interact()
+					else:
+						bonk(1, 0)
+			'left':
+				collisions_list = $LeftSensor.get_overlapping_bodies()
+				if collisions_list.size() == 0:
+					norm_position.x += -1
+					$SoundEffects/Type.play()
+				else:
+					if "is_interactible" in collisions_list[0]:
+						collisions_list[0].interact()
+					else:
+						bonk(-1, 0)
+			_:
+				pass
+		# Updating position
+		var tween = get_tree().create_tween()
+		tween.tween_property(self, 'position', Vector2(norm_position.x * GlobalVariables.character_width, norm_position.y * GlobalVariables.character_height), 0.05)
+		await tween.finished
+		can_move = true
+
 
 # Feedback when move not possible
 func bonk(x, y):
@@ -103,4 +127,4 @@ func bonk(x, y):
 	await tween.finished
 	tween.stop()
 	tween.tween_property(self, 'position', Vector2((norm_position.x + x) * GlobalVariables.character_width, (norm_position.y + y) * GlobalVariables.character_height), 0.05)
-	
+	await tween.finished

@@ -10,11 +10,13 @@ extends StaticBody2D
 
 @onready var base_character = preload("res://Scenes/Levels/Bases/base_character.tscn")
 
+var is_interactible = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var word_length = word.split().size() * c_width
 	$CollisionShape2D.shape.size = Vector2(word_length, c_height)
+	$CollisionShape2D.position = Vector2(word_length * 0.5, c_height * 0.5)
 	create_body(word)
 
 func create_body(string):
@@ -35,3 +37,6 @@ func create_body(string):
 		p_character.position.x = x
 		add_child(p_character)
 		x += c_width
+
+func interact():
+	$SoundEffects/ChangeScene.play()
