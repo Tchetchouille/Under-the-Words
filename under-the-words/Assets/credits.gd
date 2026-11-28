@@ -1,7 +1,20 @@
 extends Node
 
 # JUST A LIST OF CREDITS
+# DONT FORGET TO SANITIZE LINKS
 
 # AUDIO
-# Typewriter sound by escritor1
+# Typewriter sounds by escritor1
 # https://pixabay.com/sound-effects/film-special-effects-typewriter-typing-68696/
+
+
+# FONTS
+# "Veteran Typewriter" by Koczman Balint 
+# https://www.dafont.com/veteran-typewriter.font?l[]=10&l[]=1
+
+# "Old Newspaper Types" by Manfred Klein
+# https://www.dafont.com/oldnewspapertypes.font?l[]=10&l[]=1
+
+# X Typewriter Font Family by GGBotNet
+# https://www.1001fonts.com/x-typewriter-font.html
+# INCLUDE LICENSE (cf font folder)
