@@ -82,7 +82,8 @@ func make_level(txt):
 					collision.shape.size = Vector2(collision_width * 2, c_height)
 				# First elements are displaced in other direction
 				elif el_count == 0:
-					el_x = el_count * c_width - row.size() * c_width * 0.5 - collision_width * 0.5
+					# Not sure why the last + c_width is needed but it works
+					el_x = el_count * c_width - row.size() * c_width * 0.5 - collision_width * 0.5 + c_width
 
 			elif element is Node2D:
 				el_x = el_count * c_width - row.size() * c_width * 0.5
